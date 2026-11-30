@@ -29,7 +29,8 @@ public class Bitacora {
         return a;
     }
 
-    public static void main(String[] args) throws Exception {
+    public static String ejecutarYGenerar() {
+        log.setLength(0); // Limpia ejecuciones anteriores si vuelves a presionar el botón
         p("=== BITACORA DE EJECUCION - Motor de Redes Logisticas ===");
         p("Java " + System.getProperty("java.version") + " | " + new java.util.Date());
         p("");
@@ -38,12 +39,17 @@ public class Bitacora {
         caminosMinimos();
         try (PrintWriter w = new PrintWriter("bitacora.txt", "UTF-8")) {
             w.print(log);
+        } catch (Exception e) {
+            p("\n[Error al guardar archivo]: " + e.getMessage());
         }
+        return log.toString();
+    }
+
+    public static void main(String[] args) {
+        ejecutarYGenerar();
         System.out.println("\n(bitacora.txt guardada en la carpeta del proyecto)");
     }
 
-
-    
     private static void ordenamientos() {
         p("1) ORDENAMIENTO (promedio de 5 corridas, datos aleatorios, semilla fija)");
         p(String.format("%-9s | %-26s | %-26s", "N", "Quicksort (prioridad)", "Shellsort (tiempo)"));
@@ -89,7 +95,7 @@ public class Bitacora {
         p("2) BUSQUEDA DE PAQUETES POR ID (1000 consultas con IDs al azar por tamano)");
         p(String.format("%-9s | %-22s | %-22s | %-14s", "N", "Lineal (comp. prom/ms)", "Binaria (comp. prom/ms)", "Ordenar por ID"));
         int[] ns = {1000, 10000, 100000};
-       
+
         Paquete[] cal = lote(2000, new Random(3));
         Paquete[] calOrd = Busqueda.ordenarPorId(cal);
         for (int i = 0; i < 20000; i++) {
@@ -99,7 +105,7 @@ public class Bitacora {
         for (int n : ns) {
             Random r = new Random(5);
             Paquete[] datos = lote(n, r);
-   
+
             for (int i = n - 1; i > 0; i--) {
                 int j = r.nextInt(i + 1);
                 Paquete t = datos[i];
@@ -133,6 +139,7 @@ public class Bitacora {
         p("(los ms de busqueda son el total de las 1000 consultas)");
         p("");
     }
+
     private static Grafo red() {
         Grafo g = new Grafo();
         String[] nodos = {"Tampico", "Altamira", "Victoria", "Monterrey", "Reynosa", "Matamoros"};

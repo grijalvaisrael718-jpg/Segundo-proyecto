@@ -41,6 +41,7 @@ public class VentanaLogistica extends javax.swing.JFrame {
         refrescarTablaRed();
         refrescarTablaPaquetes("Original");
         lblEstado.setText("Red lista con " + red.getTotalCentros() + " centros.");
+        inicializarTabBitacora();
         panelGrafo = new PanelGrafo(red);
         jTabbedPane1.addTab("Mapa Visual", panelGrafo);
     }
@@ -555,7 +556,7 @@ public class VentanaLogistica extends javax.swing.JFrame {
                     + "-----------------------------\n"
                     + "RUTA ÓPTIMA:\n" + res.camino + "\n\n"
                     + String.format("Tiempo est.: %.2f min%n", res.tiempoTotalMin)
-                    + String.format("Costo total: %.2f uds", res.costoTotal));
+                    + String.format("Costo total: %.2f unidades", res.costoTotal));
             panelGrafo.setRutaResaltada(res.camino);
             lblEstado.setText("Ruta Dijkstra calculada.");
         } catch (NumberFormatException ex) {
@@ -839,6 +840,42 @@ public class VentanaLogistica extends javax.swing.JFrame {
             tel.getComparaciones(),
             tel.getIntercambios()
         });
+    }
+
+    private void inicializarTabBitacora() {
+        javax.swing.JPanel pnlBitacora = new javax.swing.JPanel(new java.awt.BorderLayout(8, 8));
+        pnlBitacora.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        javax.swing.JPanel pnlSuperior = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        javax.swing.JButton btnCorrerBitacora = new javax.swing.JButton("Ejecutar Benchmarks y Generar bitacora.txt");
+        pnlSuperior.add(btnCorrerBitacora);
+
+        javax.swing.JTextArea txtBitacora = new javax.swing.JTextArea();
+        txtBitacora.setEditable(false);
+        txtBitacora.setFont(new java.awt.Font(java.awt.Font.MONOSPACED, java.awt.Font.PLAIN, 12));
+        txtBitacora.setText("Presiona el botón superior para ejecutar las pruebas de ordenamiento,\n"
+                + "búsqueda lineal vs. binaria, validación Dijkstra vs. Floyd-Warshall y TSP.\n"
+                + "El resultado aparecerá aquí y se guardará automáticamente en 'bitacora.txt'.");
+
+        btnCorrerBitacora.addActionListener(e -> {
+            btnCorrerBitacora.setEnabled(false);
+            txtBitacora.setText("Ejecutando benchmarks (N = 1,000 a 100,000)... espera un momento...");
+            lblEstado.setText("Calculando métricas de bitácora...");
+
+            new Thread(() -> {
+                String resultado = bitacora.Bitacora.ejecutarYGenerar();
+                javax.swing.SwingUtilities.invokeLater(() -> {
+                    txtBitacora.setText(resultado);
+                    txtBitacora.setCaretPosition(0);
+                    btnCorrerBitacora.setEnabled(true);
+                    lblEstado.setText("Bitácora ejecutada y guardada en bitacora.txt.");
+                });
+            }).start();
+        });
+
+        pnlBitacora.add(pnlSuperior, java.awt.BorderLayout.NORTH);
+        pnlBitacora.add(new javax.swing.JScrollPane(txtBitacora), java.awt.BorderLayout.CENTER);
+        jTabbedPane1.addTab("Bitácora", pnlBitacora);
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAgregarCentro;
