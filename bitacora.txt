@@ -1,22 +1,22 @@
 === BITACORA DE EJECUCION - Motor de Redes Logisticas ===
-Java 26.0.2 | Sun Nov 29 20:13:14 CST 2026
+Java 26.0.2 | Sun Nov 29 20:21:53 CST 2026
 
 1) ORDENAMIENTO (promedio de 5 corridas, datos aleatorios, semilla fija)
 N         | Quicksort (prioridad)      | Shellsort (tiempo)        
           | ms           comparac.     | ms           comparac.    
-1000      | 0.134        10449         | 0.392        14360        
-10000     | 2.197        186448        | 3.618        225455       
-100000    | 50.106       8128200       | 83.168       3064187      
+1000      | 0.201        10449         | 0.672        14360        
+10000     | 2.048        186448        | 3.000        225455       
+100000    | 50.620       8128200       | 83.279       3064187      
 
 Quicksort, N=5000: caso promedio (aleatorio) vs peor caso (ya ordenado)
-  aleatorio: 1.076 ms, 75124 comparaciones
-  ordenado : 44.824 ms, 12497500 comparaciones  (n(n-1)/2 = 12497500)
+  aleatorio: 0.802 ms, 75124 comparaciones
+  ordenado : 34.445 ms, 12497500 comparaciones  (n(n-1)/2 = 12497500)
 
 2) BUSQUEDA DE PAQUETES POR ID (1000 consultas con IDs al azar por tamano)
 N         | Lineal (comp. prom/ms) | Binaria (comp. prom/ms) | Ordenar por ID
-1000      | 507        / 8.2090    | 8          / 0.3670    | 0.694      ms
-10000     | 4836       / 114.3862  | 12         / 0.8631    | 7.198      ms
-100000    | 48817      / 988.7612  | 15         / 2.6343    | 127.753    ms
+1000      | 507        / 8.4942    | 8          / 0.3791    | 1.098      ms
+10000     | 4836       / 121.2990  | 12         / 0.8936    | 6.935      ms
+100000    | 48817      / 1419.2598 | 15         / 2.7979    | 146.820    ms
 (los ms de busqueda son el total de las 1000 consultas)
 
 3) VALIDACION DE CAMINOS MINIMOS (Dijkstra vs Floyd-Warshall, carga = 0 kg)
@@ -39,15 +39,15 @@ Reynosa    Matamoros  | 88.80     | 88.80     | si  | Reynosa -> Matamoros
 Resultado: 15 de 15 pares coinciden.
 
 Comparativa de tiempo (1000 corridas de Dijkstra Tampico -> Matamoros, ms totales):
-  7.690 ms
+  8.870 ms
 
 4) TSP (origen Tampico, subconjunto Victoria, Monterrey, Reynosa)
 RECORRIDO TSP DESDE: TAMPICO
-Carga inicial del manifiesto: 253.77 kg
+Carga inicial del manifiesto: 267.91 kg
 ------------------------------------------------------------
-Parada 1: Tampico -> Victoria -> Monterrey  |  Costo: 720.20  |  Tiempo: 640.7 min
-Parada 2: Monterrey -> Reynosa  |  Costo: 260.81  |  Tiempo: 227.8 min
-Parada 3: Reynosa -> Victoria  |  Costo: 355.77  |  Tiempo: 308.5 min
-Retorno : Victoria -> Tampico  |  Costo: 297.79  |  Tiempo: 261.0 min
+Parada 1: Tampico -> Victoria  |  Costo: 366.95  |  Tiempo: 330.2 min
+Parada 2: Victoria -> Monterrey  |  Costo: 337.14  |  Tiempo: 294.4 min
+Parada 3: Monterrey -> Reynosa  |  Costo: 247.73  |  Tiempo: 214.7 min
+Retorno : Reynosa -> Victoria -> Tampico  |  Costo: 641.85  |  Tiempo: 557.9 min
 ------------------------------------------------------------
-TOTAL CIRCUITO -> Costo: 1634.57  |  Tiempo acumulado: 1438.1 min
+TOTAL CIRCUITO -> Costo: 1593.68  |  Tiempo acumulado: 1397.2 min

@@ -557,8 +557,8 @@ public class VentanaLogistica extends javax.swing.JFrame {
                     + "RUTA ÓPTIMA:\n" + res.camino + "\n\n"
                     + String.format("Tiempo est.: %.2f min%n", res.tiempoTotalMin)
                     + String.format("Costo total: %.2f unidades", res.costoTotal));
-            panelGrafo.setRutaResaltada(res.camino);
-            lblEstado.setText("Ruta Dijkstra calculada.");
+            panelGrafo.mostrarRutaDijkstra(res.camino);
+            lblEstado.setText("Ruta Dijkstra calculada y dibujada en 'Mapa Visual'.");
         } catch (NumberFormatException ex) {
             lblEstado.setText("Ingresa un peso numérico válido.");
         }
@@ -694,8 +694,10 @@ public class VentanaLogistica extends javax.swing.JFrame {
         for (int i = 0; i < subconjunto.length; i++) {
             subconjunto[i] = subconjunto[i].trim();
         }
-        txtSalidaTsp.setText(Ruteo.resolverTSPSubconjunto(red, origen, subconjunto));
-        lblEstado.setText("Circuito TSP calculado desde " + origen + ".");
+        String resultadoTsp = Ruteo.resolverTSPSubconjunto(red, origen, subconjunto);
+        txtSalidaTsp.setText(resultadoTsp);
+        panelGrafo.mostrarCircuitoTSP(resultadoTsp);
+        lblEstado.setText("Circuito TSP calculado y dibujado en 'Mapa Visual'.");
     }//GEN-LAST:event_btnTspActionPerformed
 
     /**
