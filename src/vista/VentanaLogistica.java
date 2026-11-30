@@ -855,9 +855,7 @@ public class VentanaLogistica extends javax.swing.JFrame {
         javax.swing.JTextArea txtBitacora = new javax.swing.JTextArea();
         txtBitacora.setEditable(false);
         txtBitacora.setFont(new java.awt.Font(java.awt.Font.MONOSPACED, java.awt.Font.PLAIN, 12));
-        txtBitacora.setText("Presiona el botón superior para ejecutar las pruebas de ordenamiento,\n"
-                + "búsqueda lineal vs. binaria, validación Dijkstra vs. Floyd-Warshall y TSP.\n"
-                + "El resultado aparecerá aquí y se guardará automáticamente en 'bitacora.txt'.");
+
 
         btnCorrerBitacora.addActionListener(e -> {
             btnCorrerBitacora.setEnabled(false);
